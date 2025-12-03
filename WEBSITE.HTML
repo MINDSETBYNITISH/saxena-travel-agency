@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Saxena Travel Agency</title>
+  <style>
+    :root{--teal:#0ea5a4;--dark:#0f172a;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; color:var(--dark); background:#f8fafc}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{background:#fff;padding:18px 0;box-shadow:0 2px 6px rgba(15,23,42,0.06)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:700}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none}
+    nav a:hover{color:var(--teal)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:34px;margin:0 0 8px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .cta{background:var(--teal);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none}
+    .hero img{width:100%;height:300px;object-fit:cover;border-radius:10px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h4{margin:10px 0 4px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid #e6eef0;text-decoration:none}
+    .btn-primary{background:var(--teal);color:#fff;border:none}
+
+    #bookingModal{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:none;align-items:center;justify-content:center;padding:20px}
+    .modalCard{background:#fff;width:100%;max-width:520px;border-radius:8px;overflow:auto}
+    .modalHeader{padding:14px;border-bottom:1px solid #eef2f7;display:flex;justify-content:space-between;align-items:center}
+    .modalBody{padding:16px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px;border:1px solid #e6eef0;border-radius:8px;margin-bottom:12px}
+    footer{margin-top:34px;padding:20px 0;color:var(--muted);font-size:14px}
+
+    .contact-list li{margin-bottom:8px}
+
+    @media(max-width:880px){.hero{grid-template-columns:1fr;}.hero img{height:220px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <div>
+          <div style="font-weight:700">Saxena Travel Agency</div>
+          <div style="font-size:13px;color:var(--muted)">Routes: Delhi → Katra • Manali • Haridwar • Jammu & Kashmir • Himachal</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#routes">Routes</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Safe, comfortable journeys from Delhi</h1>
+        <p>Book daily routes and tour packages with Saxena Travel Agency. Founder: Nitish Saxena (Rishabh) — S/O Mr Sanjeev Saxena.</p>
+        <a href="#services" class="cta">See Services & Prices</a>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1505765052745-6d1f7d1f8b3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="travel" />
+      </div>
+    </section>
+
+    <section id="routes">
+      <h2 style="margin-bottom:12px">Available Routes</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1541855490-3b6b6b4d7a7f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Katra" />
+          <h4>Delhi → Katra</h4>
+          <p>Overnight express service. Comfortable seats, regular departures.</p>
+          <div style="margin-top:8px"><a class="btn" onclick="openBooking('Delhi → Katra',2500)">Book - ₹2,500</a></div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Himachal" />
+          <h4>Delhi → Himachal Pradesh</h4>
+          <p>Scenic multi-day routes to popular Himachal destinations.</p>
+          <div style="margin-top:8px"><a class="btn" onclick="openBooking('Delhi → Himachal Pradesh',7000)">Book - ₹7,000</a></div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Jammu" />
+          <h4>Delhi → Jammu &amp; Kashmir</h4>
+          <p>Comfortable journeys with planned stops and guides available.</p>
+          <div style="margin-top:8px"><a class="btn" onclick="openBooking('Delhi → Jammu & Kashmir',9000)">Book - ₹9,000</a></div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Haridwar" />
+          <h4>Delhi → Haridwar</h4>
+          <p>Day trips and pilgrimage services. Daily departures.</p>
+          <div style="margin-top:8px"><a class="btn" onclick="openBooking('Delhi → Haridwar',1200)">Book - ₹1,200</a></div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Manali" />
+          <h4>Delhi → Manali</h4>
+          <p>Direct drives with comfortable overnight stops. Popular with families.</p>
+          <div style="margin-top:8px"><a class="btn" onclick="openBooking('Delhi → Manali',7000)">Book - ₹7,000</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="services" style="margin-top:26px">
+      <h2>Featured Services</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h4>Private tours &amp; group bookings</h4>
+          <p>Custom itineraries, vehicle options, hotel stays and local guide arrangements.</p>
+        </div>
+        <div class="card">
+          <h4>Vehicle types</h4>
+          <p>Coach, tempo traveller, SUV — choose based on group size and comfort.</p>
+        </div>
+        <div class="card">
+          <h4>Assistance &amp; support</h4>
+          <p>24/7 customer support for travel days. Emergency contact provided with ticket.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact &amp; Founder</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h4>Contact details</h4>
+          <ul class="contact-list" style="margin-top:8px;padding-left:18px">
+            <li>Phone: +91 98765 43210</li>
+            <li>Email: info@saxenatravel.example</li>
+            <li>Address: Hapur, Uttar Pradesh</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Founder &amp; Owner</h4>
+          <p style="margin-bottom:8px">Nitish Saxena (Rishabh)</p>
+          <p style="color:var(--muted);font-size:13px;margin:0">S/O Mr Sanjeev Saxena</p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:26px">
+      <div class="card" style="text-align:center">© <span id="year"></span> Saxena Travel Agency — All rights reserved</div>
+    </footer>
+  </main>
+
+  <!-- Booking modal -->
+  <div id="bookingModal">
+    <div class="modalCard">
+      <div class="modalHeader">
+        <strong id="modalTitle">Book</strong>
+        <button onclick="closeBooking()" style="background:none;border:none;font-size:16px;cursor:pointer">✕</button>
+      </div>
+      <div class="modalBody">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <input type="hidden" id="routeName" />
+          <label>Full name</label>
+          <input id="bName" required />
+          <label>Email</label>
+          <input id="bEmail" type="email" required />
+          <label>Phone</label>
+          <input id="bPhone" required />
+          <label>Passengers</label>
+          <input id="bPax" type="number" min="1" value="1" required />
+          <label>Preferred date</label>
+          <input id="bDate" type="date" required />
+          <label>Price (INR)</label>
+          <input id="bPrice" readonly />
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            <button type="button" class="btn" onclick="closeBooking()">Cancel</button>
+          </div>
+        </form>
+        <div id="bookingMsg" style="margin-top:12px;color:var(--teal);font-weight:600;display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    function openBooking(route, price){
+      document.getElementById('bookingModal').style.display='flex';
+      document.getElementById('modalTitle').innerText = 'Book: ' + route;
+      document.getElementById('routeName').value = route;
+      document.getElementById('bPrice').value = price;
+      document.getElementById('bookingMsg').style.display='none';
+    }
+    function closeBooking(){
+      document.getElementById('bookingModal').style.display='none';
+    }
+
+    function submitBooking(e){
+      e.preventDefault();
+      const data = {
+        route: document.getElementById('routeName').value,
+        name: document.getElementById('bName').value,
+        email: document.getElementById('bEmail').value,
+        phone: document.getElementById('bPhone').value,
+        pax: document.getElementById('bPax').value,
+        date: document.getElementById('bDate').value,
+        price: document.getElementById('bPrice').value,
+        createdAt: new Date().toISOString()
+      };
+      // For now we just show confirmation. In production, send data to your backend API.
+      document.getElementById('bookingMsg').innerText = 'Booking received for ' + data.route + '. We will contact you at ' + data.email + '.';
+      document.getElementById('bookingMsg').style.display = 'block';
+      // simple reset of form fields
+      document.getElementById('bookingForm').reset();
+    }
+  </script>
+</body>
+</html>
